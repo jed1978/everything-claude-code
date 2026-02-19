@@ -11,9 +11,10 @@
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
 ![Go](https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white)
 ![Java](https://img.shields.io/badge/-Java-ED8B00?logo=openjdk&logoColor=white)
+![CSharp](https://img.shields.io/badge/-C%23-239120?logo=csharp&logoColor=white)
 ![Markdown](https://img.shields.io/badge/-Markdown-000000?logo=markdown&logoColor=white)
 
-> **42K+ stars** | **5K+ forks** | **24 contributors** | **6 languages supported** | **Anthropic Hackathon Winner**
+> **42K+ stars** | **5K+ forks** | **24 contributors** | **7 languages supported** | **Anthropic Hackathon Winner**
 
 ---
 
@@ -73,6 +74,13 @@ This repo is the raw code only. The guides explain everything.
 
 - **Fixed instinct import content loss** — `parse_instinct_file()` was silently dropping all content after frontmatter (Action, Evidence, Examples sections) during `/instinct-import`. Fixed by community contributor @ericcai0814 ([#148](https://github.com/affaan-m/everything-claude-code/issues/148), [#161](https://github.com/affaan-m/everything-claude-code/pull/161))
 
+### v1.4.2 — C# / .NET Support (Feb 2026)
+
+- **Complete C# language support** — Full parity with TypeScript/Go: 5 rules files (`coding-style`, `testing`, `patterns`, `hooks`, `security`), 7 skills (`csharp-coding-standards`, `efcore-patterns`, `aspnetcore-patterns`, `aspnetcore-security`, `csharp-testing`, `aspnetcore-tdd`, `aspnetcore-verification`), and `csharp-reviewer` agent
+- **EF Core patterns** — N+1 prevention, repository+specification pattern, keyset pagination, audit interceptors, soft delete
+- **ASP.NET Core coverage** — Minimal API, DI lifecycle, ProblemDetails/RFC 7807, Polly v8, rate limiting, OpenTelemetry, health checks
+- **C# hooks** — Auto-format with `dotnet format` and type-check with `dotnet build` on file save
+
 ### v1.4.0 — Multi-Language Rules, Installation Wizard & PM2 (Feb 2026)
 
 - **Interactive installation wizard** — New `configure-ecc` skill provides guided setup with merge/overwrite detection
@@ -124,9 +132,9 @@ git clone https://github.com/affaan-m/everything-claude-code.git
 cd everything-claude-code
 
 # Recommended: use the installer (handles common + language rules safely)
-./install.sh typescript    # or python or golang
+./install.sh typescript    # or python, golang, csharp
 # You can pass multiple languages:
-# ./install.sh typescript python golang
+# ./install.sh typescript python golang csharp
 # or target cursor:
 # ./install.sh --target cursor typescript
 ```
@@ -206,6 +214,7 @@ everything-claude-code/
 |   |-- go-build-resolver.md # Go build error resolution
 |   |-- python-reviewer.md   # Python code review (NEW)
 |   |-- database-reviewer.md # Database/Supabase review (NEW)
+|   |-- csharp-reviewer.md   # C#/.NET code review (NEW)
 |
 |-- skills/           # Workflow definitions and domain knowledge
 |   |-- coding-standards/           # Language best practices
@@ -251,6 +260,13 @@ everything-claude-code/
 |   |-- regex-vs-llm-structured-text/ # Decision framework: regex vs LLM for text parsing (NEW)
 |   |-- swift-actor-persistence/     # Thread-safe Swift data persistence with actors (NEW)
 |   |-- swift-protocol-di-testing/   # Protocol-based DI for testable Swift code (NEW)
+|   |-- csharp-coding-standards/     # C# naming, records, async/await, LINQ, nullable (NEW)
+|   |-- csharp-testing/              # xUnit, FluentAssertions, Moq, WebApplicationFactory (NEW)
+|   |-- aspnetcore-patterns/         # Minimal API, DI, ProblemDetails, Polly, rate limiting (NEW)
+|   |-- aspnetcore-security/         # JWT, policy-based auth, input validation, secrets (NEW)
+|   |-- aspnetcore-tdd/              # TDD workflow for ASP.NET Core (NEW)
+|   |-- aspnetcore-verification/     # 6-phase pre-deploy checklist for .NET (NEW)
+|   |-- efcore-patterns/             # EF Core queries, migrations, auditing, soft delete (NEW)
 |
 |-- commands/         # Slash commands for quick execution
 |   |-- tdd.md              # /tdd - Test-driven development
@@ -299,6 +315,7 @@ everything-claude-code/
 |   |-- typescript/          # TypeScript/JavaScript specific
 |   |-- python/              # Python specific
 |   |-- golang/              # Go specific
+|   |-- csharp/              # C#/.NET specific (NEW)
 |
 |-- hooks/            # Trigger-based automations
 |   |-- README.md                 # Hook documentation, recipes, and customization guide
@@ -497,6 +514,7 @@ This gives you instant access to all commands, agents, skills, and hooks.
 > cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # pick your stack
 > cp -r everything-claude-code/rules/python/* ~/.claude/rules/
 > cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
+> cp -r everything-claude-code/rules/csharp/* ~/.claude/rules/       # for .NET projects
 >
 > # Option B: Project-level rules (applies to current project only)
 > mkdir -p .claude/rules
@@ -522,6 +540,7 @@ cp -r everything-claude-code/rules/common/* ~/.claude/rules/
 cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # pick your stack
 cp -r everything-claude-code/rules/python/* ~/.claude/rules/
 cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
+cp -r everything-claude-code/rules/csharp/* ~/.claude/rules/       # for .NET projects
 
 # Copy commands
 cp everything-claude-code/commands/*.md ~/.claude/commands/
@@ -597,6 +616,7 @@ rules/
   typescript/      # TS/JS specific patterns and tools
   python/          # Python specific patterns and tools
   golang/          # Go specific patterns and tools
+  csharp/          # C#/.NET specific patterns and tools
 ```
 
 See [`rules/README.md`](rules/README.md) for installation and structure details.
@@ -620,6 +640,7 @@ Not sure where to start? Use this quick reference:
 | Update documentation | `/update-docs` | doc-updater |
 | Review Go code | `/go-review` | go-reviewer |
 | Review Python code | `/python-review` | python-reviewer |
+| Review C# / .NET code | *(auto-delegated)* | csharp-reviewer |
 | Audit database queries | *(auto-delegated)* | database-reviewer |
 
 ### Common Workflows
@@ -748,7 +769,7 @@ Please contribute! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ### Ideas for Contributions
 
-- Language-specific skills (Rust, C#, Swift, Kotlin) — Go, Python, Java already included
+- Language-specific skills (Rust, Swift, Kotlin) — Go, Python, Java, C# already included
 - Framework-specific configs (Rails, Laravel, FastAPI, NestJS) — Django, Spring Boot already included
 - DevOps agents (Kubernetes, Terraform, AWS, Docker)
 - Testing strategies (different frameworks, visual regression)
