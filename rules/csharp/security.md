@@ -16,7 +16,7 @@ context.Database.ExecuteSqlRaw(sql); // SQL INJECTION!
 // ✅ ALWAYS: Parameterized queries
 context.Orders.FromSqlRaw("SELECT * FROM Orders WHERE Id = {0}", id);
 // Or better: use LINQ which is always parameterized
-context.Orders.Where(o => o.Id == id).ToListAsync();
+context.Orders.Where(o => o.Id == id).ToListAsync(ct);
 ```
 
 ## Async Safety

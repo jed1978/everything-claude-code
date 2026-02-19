@@ -73,9 +73,13 @@ public class MinimumAgeHandler : AuthorizationHandler<MinimumAgeRequirement>
         AuthorizationHandlerContext context,
         MinimumAgeRequirement requirement)
     {
-        var birthDate = context.User.FindFirst("birthdate")?.Value;
-        if (birthDate != null && /* age check */ true)
+        var birthDateClaim = context.User.FindFirst(ClaimTypes.DateOfBirth)?.Value;
+        if (birthDateClaim != null &&
+            DateOnly.TryParse(birthDateClaim, out var birthDate) &&
+            birthDate.AddYears(requirement.MinimumAge) <= DateOnly.FromDateTime(DateTime.UtcNow))
+        {
             context.Succeed(requirement);
+        }
 
         return Task.CompletedTask;
     }

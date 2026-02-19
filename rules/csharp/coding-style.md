@@ -75,7 +75,7 @@ global using Microsoft.Extensions.Logging;
 // ✅ Pattern matching
 if (shape is Circle { Radius: > 0 } circle)
 {
-    Console.WriteLine(circle.Radius);
+    logger.LogDebug("Circle radius: {Radius}", circle.Radius);
 }
 
 // ✅ Switch expressions

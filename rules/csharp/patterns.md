@@ -83,19 +83,22 @@ public class PaymentService(IOptions<PaymentGatewayOptions> options)
 ## Result Type / Error Handling
 
 ```csharp
-// ✅ Use ProblemDetails for API errors (RFC 7807)
-app.UseExceptionHandler(options =>
-{
-    options.Run(async context =>
-    {
-        var problemDetails = new ProblemDetails
-        {
-            Status = StatusCodes.Status500InternalServerError,
-            Title = "An unexpected error occurred"
-        };
-        await context.Response.WriteAsJsonAsync(problemDetails);
-    });
-});
+// ✅ Use ProblemDetails for API errors (RFC 7807) — .NET 8+ recommended approach
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+app.UseExceptionHandler();
+
+// GlobalExceptionHandler implements IExceptionHandler:
+// public class GlobalExceptionHandler(IProblemDetailsService pds) : IExceptionHandler
+// {
+//     public async ValueTask<bool> TryHandleAsync(HttpContext ctx, Exception ex, CancellationToken ct)
+//     {
+//         var status = ex is NotFoundException ? 404 : 500;
+//         return await pds.TryWriteAsync(new() { HttpContext = ctx,
+//             ProblemDetails = { Status = status }, Exception = ex });
+//     }
+// }
 
 // ✅ Domain-specific result type (optional)
 public record Result<T>(T? Value, string? Error, bool IsSuccess)
