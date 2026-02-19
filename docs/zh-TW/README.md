@@ -5,6 +5,8 @@
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Go](https://img.shields.io/badge/-Go-00ADD8?logo=go&logoColor=white)
+![Java](https://img.shields.io/badge/-Java-ED8B00?logo=openjdk&logoColor=white)
+![CSharp](https://img.shields.io/badge/-C%23-239120?logo=csharp&logoColor=white)
 ![Markdown](https://img.shields.io/badge/-Markdown-000000?logo=markdown&logoColor=white)
 
 ---
@@ -59,6 +61,27 @@
 
 ---
 
+## 最新動態
+
+### v1.4.2 — C# / .NET 完整支援（2026 年 2 月）
+
+- **完整 C# 語言支援** — 與 TypeScript/Go 齊平：5 個規則檔案（`coding-style`、`testing`、`patterns`、`hooks`、`security`）、7 個技能（`csharp-coding-standards`、`efcore-patterns`、`aspnetcore-patterns`、`aspnetcore-security`、`csharp-testing`、`aspnetcore-tdd`、`aspnetcore-verification`），以及 `csharp-reviewer` 代理程式
+- **EF Core 模式** — N+1 預防、Repository+Specification 模式、keyset 分頁、審計攔截器、軟刪除
+- **ASP.NET Core 涵蓋** — Minimal API、DI 生命週期、ProblemDetails/RFC 7807、Polly v8、速率限制、OpenTelemetry、健康檢查
+- **C# 鉤子** — 儲存檔案時自動執行 `dotnet format` 格式化和 `dotnet build` 型別檢查
+
+### v1.4.1 — 錯誤修復（2026 年 2 月）
+
+- **修復本能匯入內容遺失** — `parse_instinct_file()` 在 `/instinct-import` 期間靜默丟棄 frontmatter 之後的所有內容。由社群貢獻者 @ericcai0814 修復
+
+### v1.4.0 — 多語言規則、安裝精靈與 PM2（2026 年 2 月）
+
+- **互動式安裝精靈** — 新增 `configure-ecc` 技能提供引導式設定
+- **PM2 與多代理程式協調** — 6 個新指令（`/pm2`、`/multi-plan`、`/multi-execute` 等）
+- **多語言規則架構** — 規則重構為 `common/` + `typescript/` + `python/` + `golang/` + `csharp/` 目錄
+
+---
+
 ## 🚀 快速開始
 
 在 2 分鐘內快速上手：
@@ -80,9 +103,12 @@
 ```bash
 # 首先複製儲存庫
 git clone https://github.com/affaan-m/everything-claude-code.git
+cd everything-claude-code
 
-# 複製規則（應用於所有專案）
-cp -r everything-claude-code/rules/* ~/.claude/rules/
+# 建議：使用安裝程式（安全處理 common + 語言規則）
+./install.sh typescript         # 或 python、golang、csharp
+# 可同時傳入多個語言：
+# ./install.sh typescript python golang csharp
 ```
 
 ### 第三步：開始使用
@@ -95,7 +121,7 @@ cp -r everything-claude-code/rules/* ~/.claude/rules/
 /plugin list everything-claude-code@everything-claude-code
 ```
 
-✨ **完成！** 您現在使用 15+ 代理程式、30+ 技能和 20+ 指令。
+✨ **完成！** 您現在可使用 13 個代理程式、43 個技能和 31 個指令。
 
 ---
 
@@ -154,8 +180,11 @@ everything-claude-code/
 |   |-- e2e-runner.md        # Playwright E2E 測試
 |   |-- refactor-cleaner.md  # 無用程式碼清理
 |   |-- doc-updater.md       # 文件同步
-|   |-- go-reviewer.md       # Go 程式碼審查（新增）
-|   |-- go-build-resolver.md # Go 建置錯誤解決（新增）
+|   |-- go-reviewer.md       # Go 程式碼審查
+|   |-- go-build-resolver.md # Go 建置錯誤解決
+|   |-- python-reviewer.md   # Python 程式碼審查
+|   |-- database-reviewer.md # 資料庫/Supabase 審查
+|   |-- csharp-reviewer.md   # C#/.NET 程式碼審查（新增）
 |
 |-- skills/           # 工作流程定義和領域知識
 |   |-- coding-standards/           # 程式語言最佳實務
@@ -169,8 +198,21 @@ everything-claude-code/
 |   |-- security-review/            # 安全性檢查清單
 |   |-- eval-harness/               # 驗證迴圈評估（完整指南）
 |   |-- verification-loop/          # 持續驗證（完整指南）
-|   |-- golang-patterns/            # Go 慣用語法和最佳實務（新增）
-|   |-- golang-testing/             # Go 測試模式、TDD、基準測試（新增）
+|   |-- golang-patterns/            # Go 慣用語法和最佳實務
+|   |-- golang-testing/             # Go 測試模式、TDD、基準測試
+|   |-- java-coding-standards/      # Java 程式碼標準
+|   |-- springboot-patterns/        # Java Spring Boot 模式
+|   |-- springboot-security/        # Spring Boot 安全性
+|   |-- springboot-tdd/             # Spring Boot TDD
+|   |-- springboot-verification/    # Spring Boot 驗證
+|   |-- jpa-patterns/               # JPA/Hibernate 模式
+|   |-- csharp-coding-standards/    # C# 命名、records、async/await、LINQ（新增）
+|   |-- csharp-testing/             # xUnit、FluentAssertions、Moq、WebApplicationFactory（新增）
+|   |-- aspnetcore-patterns/        # Minimal API、DI、ProblemDetails、Polly（新增）
+|   |-- aspnetcore-security/        # JWT、授權策略、輸入驗證、Secrets（新增）
+|   |-- aspnetcore-tdd/             # ASP.NET Core TDD 工作流程（新增）
+|   |-- aspnetcore-verification/    # .NET 六階段部署前驗證清單（新增）
+|   |-- efcore-patterns/            # EF Core 查詢、遷移、審計、軟刪除（新增）
 |
 |-- commands/         # 快速執行的斜線指令
 |   |-- tdd.md              # /tdd - 測試驅動開發
@@ -188,12 +230,20 @@ everything-claude-code/
 |   |-- go-build.md         # /go-build - 修復 Go 建置錯誤（新增）
 |
 |-- rules/            # 必須遵守的準則（複製到 ~/.claude/rules/）
-|   |-- security.md         # 強制性安全檢查
-|   |-- coding-style.md     # 不可變性、檔案組織
-|   |-- testing.md          # TDD、80% 覆蓋率要求
-|   |-- git-workflow.md     # 提交格式、PR 流程
-|   |-- agents.md           # 何時委派給子代理程式
-|   |-- performance.md      # 模型選擇、上下文管理
+|   |-- README.md            # 結構概覽與安裝指南
+|   |-- common/              # 語言無關的通用原則（務必安裝）
+|   |   |-- coding-style.md    # 不可變性、檔案組織
+|   |   |-- git-workflow.md    # 提交格式、PR 流程
+|   |   |-- testing.md         # TDD、80% 覆蓋率要求
+|   |   |-- performance.md     # 模型選擇、上下文管理
+|   |   |-- patterns.md        # 設計模式
+|   |   |-- hooks.md           # 鉤子架構
+|   |   |-- agents.md          # 何時委派給子代理程式
+|   |   |-- security.md        # 強制性安全檢查
+|   |-- typescript/          # TypeScript/JavaScript 專用
+|   |-- python/              # Python 專用
+|   |-- golang/              # Go 專用
+|   |-- csharp/              # C#/.NET 專用（新增）
 |
 |-- hooks/            # 基於觸發器的自動化
 |   |-- hooks.json                # 所有鉤子設定（PreToolUse、PostToolUse、Stop 等）
@@ -303,8 +353,12 @@ git clone https://github.com/affaan-m/everything-claude-code.git
 # 將代理程式複製到您的 Claude 設定
 cp everything-claude-code/agents/*.md ~/.claude/agents/
 
-# 複製規則
-cp everything-claude-code/rules/*.md ~/.claude/rules/
+# 複製規則（common + 語言專用）
+cp -r everything-claude-code/rules/common/* ~/.claude/rules/
+cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # 選擇您的技術堆疊
+cp -r everything-claude-code/rules/python/* ~/.claude/rules/
+cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
+cp -r everything-claude-code/rules/csharp/* ~/.claude/rules/       # .NET 專案使用
 
 # 複製指令
 cp everything-claude-code/commands/*.md ~/.claude/commands/
@@ -372,14 +426,18 @@ You are a senior code reviewer...
 
 ### 規則（Rules）
 
-規則是必須遵守的準則。保持模組化：
+規則是必須遵守的準則，以 `common/`（語言無關）+ 語言專用目錄組織：
 
 ```
-~/.claude/rules/
-  security.md      # 禁止寫死密鑰
-  coding-style.md  # 不可變性、檔案限制
-  testing.md       # TDD、覆蓋率要求
+rules/
+  common/          # 通用原則（務必安裝）
+  typescript/      # TS/JS 專用模式與工具
+  python/          # Python 專用模式與工具
+  golang/          # Go 專用模式與工具
+  csharp/          # C#/.NET 專用模式與工具
 ```
+
+詳見 [`rules/README.md`](../../rules/README.md)。
 
 ---
 
@@ -413,10 +471,10 @@ node tests/hooks/hooks.test.js
 
 ### 貢獻想法
 
-- 特定語言的技能（Python、Rust 模式）- Go 現已包含！
-- 特定框架的設定（Django、Rails、Laravel）
-- DevOps 代理程式（Kubernetes、Terraform、AWS）
-- 測試策略（不同框架）
+- 特定語言的技能（Rust、Swift、Kotlin）— Go、Python、Java、C# 已包含
+- 特定框架的設定（Rails、Laravel、FastAPI、NestJS）— Django、Spring Boot 已包含
+- DevOps 代理程式（Kubernetes、Terraform、AWS、Docker）
+- 測試策略（不同框架、視覺回歸測試）
 - 特定領域知識（ML、資料工程、行動開發）
 
 ---
